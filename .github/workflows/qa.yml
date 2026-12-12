@@ -1,0 +1,58 @@
+name: QA
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  game:
+    name: ${{ matrix.check }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            check: Windows Edge and offline download
+          - os: ubuntu-24.04
+            check: Linux Firefox and touch WebKit
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run release
+      - name: Test the family build shortcut
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: call "Build game.cmd" --no-open
+      # The hosted Windows image includes Microsoft Edge.
+      - name: Play and download on Windows
+        if: runner.os == 'Windows'
+        run: npm run test:browser
+        env:
+          ORBIT_TEST_BROWSER: edge
+      - name: Install Linux browsers
+        if: runner.os == 'Linux'
+        run: npx playwright-core install --with-deps firefox webkit
+      - name: Fly all engineering missions in Firefox
+        if: runner.os == 'Linux'
+        run: node tests/e2e-engineering.mjs
+        env:
+          ORBIT_TEST_BROWSER: firefox
+      - name: Explore the observatory in touch WebKit
+        if: runner.os == 'Linux'
+        run: node tests/e2e-observatory.mjs
+        env:
+          ORBIT_TEST_BROWSER: webkit
+          OBS_MOBILE: 1

@@ -1,0 +1,387 @@
+.orbit-guide {
+  --guide-white: var(--text, #f2f4f5);
+  --guide-muted: var(--muted, #afbecc);
+  --guide-orange: var(--accent, #ff9b5e);
+  --guide-mint: var(--mint, #83ead2);
+  --guide-rule: var(--line, #35434e);
+  --guide-mono: var(--mono, ui-monospace, monospace);
+  --guide-display: var(--display, system-ui, sans-serif);
+  width: min(94vw, 43rem);
+  height: min(86dvh, 49rem);
+  max-height: calc(100dvh - 1.5rem);
+  max-width: calc(100vw - 1.5rem);
+  margin: auto;
+  padding: 0;
+  color: var(--guide-white);
+  color-scheme: dark;
+  background: #121921;
+  border: 1px solid #52606e;
+  border-radius: 1rem;
+  box-shadow: 0 1.75rem 6rem #0009;
+  overflow: hidden;
+  font:
+    1rem/1.58 system-ui,
+    sans-serif;
+}
+.orbit-guide::backdrop {
+  background: rgb(4 8 13 / 75%);
+  backdrop-filter: blur(4px);
+}
+.orbit-guide .guide-frame {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+.orbit-guide .guide-icon {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  display: inline-block;
+}
+.orbit-guide button,
+.orbit-guide input,
+.orbit-guide summary,
+.orbit-guide a {
+  touch-action: manipulation;
+}
+.orbit-guide button,
+.orbit-guide summary {
+  cursor: pointer;
+}
+.orbit-guide :where(button, summary, input, a, [role='tabpanel']):focus-visible {
+  outline: 2px solid var(--guide-mint);
+  outline-offset: 3px;
+}
+.orbit-guide .guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.25rem 1.45rem 0.75rem;
+}
+.orbit-guide #guide-title {
+  display: flex;
+  align-items: center;
+  gap: 0.68rem;
+  margin: 0;
+  color: var(--guide-white);
+  font: 650 1.14rem/1.2 var(--guide-display);
+  letter-spacing: -0.025em;
+}
+.orbit-guide #guide-title .guide-icon {
+  color: var(--guide-orange);
+  width: 1.45rem;
+  height: 1.45rem;
+}
+.orbit-guide .guide-close {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  color: var(--guide-muted);
+  padding: 0;
+  border-radius: 0.5rem;
+  border: 1px solid var(--guide-rule);
+  background: transparent;
+}
+.orbit-guide .guide-close:hover {
+  background: #25313a;
+  color: var(--guide-white);
+}
+.orbit-guide .guide-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 1.15rem;
+  align-items: stretch;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid var(--guide-rule);
+}
+.orbit-guide .guide-tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  margin: 0;
+  line-height: 1.3;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 550;
+  padding: 0.68rem 0 0.8rem;
+  background: transparent;
+  color: var(--guide-muted);
+}
+.orbit-guide .guide-tabs button[aria-selected='true'] {
+  color: var(--guide-mint);
+  border-bottom-color: var(--guide-mint);
+}
+.orbit-guide .guide-tabs button:hover {
+  color: var(--guide-white);
+}
+.orbit-guide .guide-tabs button:focus-visible {
+  outline-offset: -2px;
+}
+.orbit-guide .guide-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #415261 #121921;
+  scrollbar-width: thin;
+  padding: 1.5rem clamp(1.05rem, 4vw, 2rem) 2rem;
+}
+.orbit-guide .guide-scroll:focus-visible {
+  outline-offset: -3px;
+}
+.orbit-guide .guide-page {
+  max-width: 39rem;
+  margin-inline: auto;
+}
+.orbit-guide .guide-page h3,
+.orbit-guide .guide-page h4,
+.orbit-guide .guide-page p {
+  margin: 0;
+  text-transform: none;
+}
+.orbit-guide .guide-page h3 {
+  color: var(--guide-white);
+  letter-spacing: -0.045em;
+  font: 650 clamp(1.55rem, 4vw, 2.35rem)/1.12 var(--guide-display);
+  margin-bottom: 0.7rem;
+  text-wrap: balance;
+}
+.orbit-guide .guide-page h4 {
+  font: 620 1.16rem/1.35 var(--guide-display);
+  color: var(--guide-white);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+.orbit-guide .guide-page p {
+  color: #c2ccd5;
+  line-height: 1.58;
+  font-size: 1rem;
+}
+.orbit-guide .guide-page p + p {
+  margin-top: 0.8rem;
+}
+.orbit-guide .guide-page p strong {
+  color: var(--guide-white);
+  font-weight: 660;
+}
+.orbit-guide .guide-page :is(section, footer) {
+  margin-top: 1.65rem;
+}
+.orbit-guide .guide-page .guide-lead {
+  font-size: 1.045rem;
+}
+.orbit-guide .guide-fact {
+  margin-top: 1.1rem;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 1.05rem;
+  align-items: center;
+  padding: 0.88rem 1rem;
+  border-inline-start: 2px solid var(--guide-mint);
+  background: #19272c;
+}
+.orbit-guide .guide-fact > strong {
+  font: 600 1.6rem/1.1 var(--guide-display);
+  color: var(--guide-mint);
+  white-space: nowrap;
+}
+.orbit-guide .guide-fact > strong span {
+  font-size: 0.92rem;
+}
+.orbit-guide .guide-fact p {
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+.orbit-guide .guide-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.47rem 0.74rem;
+  margin: 0.7rem 0 0;
+  color: var(--guide-mint);
+  background: #1a282d;
+  border: 1px solid #385556;
+  border-radius: 0.45rem;
+  font-size: 0.91rem;
+  font-family: inherit;
+  font-weight: 600;
+  min-height: 2.55rem;
+}
+.orbit-guide .guide-action:hover {
+  background: #26403f;
+}
+.orbit-guide .guide-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.1rem;
+}
+.orbit-guide footer.guide-sources {
+  padding-top: 1rem;
+  border-top: 1px solid var(--guide-rule);
+}
+.orbit-guide div.guide-sources {
+  margin-top: 0.55rem;
+}
+.orbit-guide .guide-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.23rem;
+  color: var(--guide-mint);
+  font-size: 0.875rem;
+  text-underline-offset: 0.18em;
+}
+.orbit-guide .guide-source .guide-icon {
+  width: 0.85em;
+  height: 0.85em;
+}
+.orbit-guide .guide-chart {
+  background: #0e151d;
+  border: 1px solid var(--guide-rule);
+  border-radius: 0.65rem;
+  padding: 1rem;
+  margin: 1.2rem 0 0;
+}
+.orbit-guide .guide-chart figcaption {
+  margin: 0 0 0.5rem;
+  font: 570 1rem/1.3 var(--guide-display);
+  color: var(--guide-white);
+}
+.orbit-guide .guide-plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 17rem;
+  overflow: visible;
+}
+.orbit-guide .guide-plot text {
+  font: 13px var(--guide-mono);
+  fill: #abb9c7;
+}
+.orbit-guide .guide-gridline {
+  stroke: #32414d;
+  stroke-width: 1;
+}
+.orbit-guide .guide-unmanaged-line,
+.orbit-guide .guide-managed-line {
+  stroke-width: 2.8;
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+.orbit-guide .guide-unmanaged-line {
+  stroke: var(--guide-orange);
+}
+.orbit-guide .guide-managed-line {
+  stroke: var(--guide-mint);
+  stroke-dasharray: 6 4;
+}
+.orbit-guide .guide-cursor {
+  stroke: #a8b8c6;
+  stroke-dasharray: 1.5 4;
+}
+.orbit-guide .guide-dot {
+  stroke: #131b23;
+  stroke-width: 1.4;
+}
+.orbit-guide .guide-dot.unmanaged {
+  fill: var(--guide-orange);
+}
+.orbit-guide .guide-dot.managed {
+  fill: var(--guide-mint);
+}
+.orbit-guide .guide-series {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0.15rem 0.2rem 0.75rem;
+}
+.orbit-guide .guide-series > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.55rem;
+}
+.orbit-guide .guide-series-label {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.38rem;
+  color: #dce2e7;
+  font-size: 0.85rem;
+}
+.orbit-guide .guide-series-label i {
+  display: inline-block;
+  width: 1rem;
+  border-bottom: 2px solid var(--guide-orange);
+}
+.orbit-guide .guide-series > :last-child i {
+  border-bottom: 2px dashed var(--guide-mint);
+}
+.orbit-guide .guide-series output {
+  font: 600 1.2rem/1.1 var(--guide-mono);
+  color: var(--guide-orange);
+}
+.orbit-guide .guide-series > :last-child output {
+  color: var(--guide-mint);
+}
+.orbit-guide .guide-year {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  border-top: 1px solid var(--guide-rule);
+  padding-top: 0.7rem;
+  font-size: 0.9rem;
+  color: var(--guide-muted);
+}
+.orbit-guide .guide-year > span {
+  min-width: 4.3rem;
+}
+.orbit-guide .guide-year output {
+  font: 550 0.95rem/1 var(--guide-mono);
+  color: var(--guide-white);
+}
+.orbit-guide .guide-year input {
+  flex: 1;
+  min-width: 3rem;
+  accent-color: var(--guide-mint);
+  cursor: pointer;
+  height: 1.5rem;
+  margin: 0;
+}
+.orbit-guide .guide-details {
+  margin-top: 1.25rem;
+}
+.orbit-guide .guide-details summary {
+  color: var(--guide-mint);
+  font-size: 0.93rem;
+}
+.orbit-guide #guide-experiment {
+  margin-top: 0.55rem;
+}
+@media (max-width: 490px) {
+  .orbit-guide {
+    height: 90dvh;
+    border-radius: 0.8rem;
+  }
+  .orbit-guide .guide-header {
+    padding: 0.75rem 1rem 0.25rem;
+  }
+  .orbit-guide .guide-tabs {
+    padding: 0 1rem;
+    gap: 0.95rem;
+  }
+  .orbit-guide .guide-fact {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  .orbit-guide .guide-plot text {
+    font-size: 19px;
+  }
+  .orbit-guide .guide-chart {
+    padding: 0.68rem;
+  }
+  .orbit-guide .guide-series > div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}

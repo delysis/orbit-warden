@@ -1,0 +1,16 @@
+Earth's daylight surface and clouds use the NASA Blue Marble global mosaic (2002).
+NASA Goddard Space Flight Center. Land, shallow water, and clouds by Reto Stöckli;
+ocean color and compositing by Robert Simmon.
+https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/
+Source TIFF:
+https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_cloud_2048.tif
+
+Earth's night lights use the 2012 Black Marble global mosaic by Robert Simmon
+at NASA Earth Observatory, using Suomi NPP VIIRS observations provided by
+Chris Elvidge at NOAA's National Geophysical Data Center.
+https://science.nasa.gov/earth/earth-observatory/night-lights-2012-map-79765/
+Source JPEG:
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.3600x1800.jpg
+
+Both maps are reduced-resolution reference imagery. Clouds and night lights do
+not represent present conditions. Illumination and atmospheric glow are simulated.

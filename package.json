@@ -1,0 +1,34 @@
+{
+  "name": "orbit-warden",
+  "version": "1.0.0",
+  "description": "A self-contained orbital debris observatory and cleanup engineering game.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "release": "npm run build && node scripts/package-game.mjs",
+    "test:browser": "node tests/e2e-engineering.mjs && node tests/e2e-observatory.mjs && node tests/e2e-release.mjs",
+    "format": "prettier --write src tests scripts build.mjs",
+    "format:check": "prettier --check src tests scripts build.mjs",
+    "pretest:browser": "npm run release"
+  },
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/delysis/orbit-warden.git"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "esbuild": "0.28.2",
+    "lucide-static": "1.91.0",
+    "playwright-core": "1.66.0",
+    "prettier": "3.10.2",
+    "fflate": "0.8.4"
+  }
+}

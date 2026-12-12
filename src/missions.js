@@ -1,0 +1,115 @@
+// Start here to change a mission briefing or its fictional engineering limits.
+// Keep each id stable so existing flight logs still find the right mission.
+// Kit power is the available electrical interface on the host or on the service tug.
+// For service jobs, the tug supplies its own propulsion, separate from this allocation.
+function job(specification) {
+  return { preparedPlate: false, grapplePoint: false, netCompatible: false, ...specification };
+}
+
+export const JOBS = [
+  job({
+    id: 'pip',
+    name: 'Bring Pip home',
+    objectName: 'Pip-2',
+    phase: 'design',
+    description:
+      'Give this little weather satellite a way home before launch. Its light frame has room for a small kit.',
+    massKg: 32,
+    altitudeKm: 420,
+    areaM2: 0.22,
+    spin: 'Steady',
+    fixture: 'Small kit bay',
+    budget: 8,
+    kitMassLimitKg: 2.5,
+    availablePowerW: 4,
+    deadlineDays: 55,
+  }),
+  job({
+    id: 'relay',
+    name: 'Lower the relay',
+    objectName: 'Bell-3',
+    phase: 'design',
+    description:
+      'Fit this radio relay before launch. Its final orbit has very thin air, and its team can spare electricity for disposal.',
+    massKg: 78,
+    altitudeKm: 660,
+    areaM2: 0.65,
+    spin: 'Steady',
+    fixture: 'Powered kit bay',
+    budget: 16,
+    kitMassLimitKg: 14,
+    availablePowerW: 18,
+    deadlineDays: 700,
+  }),
+  job({
+    id: 'parcel',
+    name: 'Collect the courier',
+    objectName: 'Parcel-6',
+    phase: 'service',
+    description:
+      'This retired message relay carries a magnetic docking plate. Its owner has sent a tug to collect it.',
+    massKg: 55,
+    altitudeKm: 590,
+    areaM2: 1.1,
+    spin: 'Steady',
+    fixture: 'Docking plate',
+    preparedPlate: true,
+    budget: 18,
+    kitMassLimitKg: 20,
+    availablePowerW: 40,
+    deadlineDays: 35,
+  }),
+  job({
+    id: 'tumbler',
+    name: 'Cradle the mapper',
+    objectName: 'Mica-4',
+    phase: 'service',
+    description:
+      'This old mapper rolls slowly. Its reinforced frame is strong enough to hold, but its broad panels could catch on a net.',
+    massKg: 280,
+    altitudeKm: 690,
+    areaM2: 1.8,
+    spin: 'Slow roll',
+    fixture: 'Strong frame',
+    grapplePoint: true,
+    budget: 36,
+    kitMassLimitKg: 44,
+    availablePowerW: 110,
+    deadlineDays: 55,
+  }),
+  job({
+    id: 'cloudwatch',
+    name: 'Retire Cloudwatch',
+    objectName: 'Cloudwatch',
+    phase: 'design',
+    description:
+      'Give this high-flying weather satellite a fuel reserve. Its team wants it to reach the atmosphere within a day of retirement.',
+    massKg: 88,
+    altitudeKm: 720,
+    areaM2: 0.72,
+    spin: 'Steady',
+    fixture: 'Powered kit bay',
+    budget: 24,
+    kitMassLimitKg: 14,
+    availablePowerW: 38,
+    deadlineDays: 1,
+  }),
+  job({
+    id: 'drum',
+    name: 'Wrap the beacon',
+    objectName: 'Drum-8',
+    phase: 'service',
+    description:
+      'A school’s practice beacon is round, slowly spinning and wrapped in a net-safe cover. The school sent a tug to bring it home.',
+    massKg: 48,
+    altitudeKm: 515,
+    areaM2: 0.45,
+    spin: 'Slow roll',
+    fixture: 'Net-safe shell',
+    netCompatible: true,
+    budget: 15,
+    kitMassLimitKg: 10,
+    availablePowerW: 20,
+    deadlineDays: 32,
+  }),
+];
