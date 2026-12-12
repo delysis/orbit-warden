@@ -33,4 +33,6 @@ npm test
 npm run build
 ```
 
-Open `dist/index.html` to play the result. Run `npm run build` again after editing a source file. [AGENTS.md](AGENTS.md) maps features to files and explains which checks cover a change. Earth image sources and artists are listed in the [imagery credits](assets/earth-imagery.txt).
+Open `dist/index.html` to play the result. Run `npm run build` again after editing a source file. [AGENTS.md](AGENTS.md) maps features to files and explains which checks cover a change.
+
+The game code uses the [ISC license](LICENSE). See the [asset credits](THIRD_PARTY.md) for the Earth imagery, fonts and icons.

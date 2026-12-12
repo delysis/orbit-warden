@@ -32,10 +32,11 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run release
-      - name: Test the family build shortcut
+      - name: Build and play the family's first edit in Edge
         if: runner.os == 'Windows'
-        shell: cmd
-        run: call "Build game.cmd" --no-open
+        run: node tests/e2e-first-edit.mjs
+        env:
+          ORBIT_TEST_BROWSER: edge
       # The hosted Windows image includes Microsoft Edge.
       - name: Play and download on Windows
         if: runner.os == 'Windows'
